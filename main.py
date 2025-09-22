@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from prompts import system_prompt
 from call_function import call_function, available_functions
 
+MAX_ITERATIONS = 20
 
 def main():
     load_dotenv()
@@ -34,8 +35,24 @@ def main():
     messages = [
         types.Content(role="user", parts=[types.Part(text=user_prompt)]),
     ]
+    
+    i = 0
+    while True:
+        i += 1
+        if i > MAX_ITERATIONS:
+            print("Reached max iterations, exiting.")
+            sys.exit(1)
+        try:
+            finale_response = generate_content(client, messages, verbose)
+            if finale_response:
+                print("\nFinal response:\n")
+                print(finale_response)
+                break
+        except Exception as e:
+            print(f"Error during content generation: {e}")
+            
 
-    generate_content(client, messages, verbose)
+#    generate_content(client, messages, verbose)
 
 
 def generate_content(client, messages, verbose):
@@ -67,7 +84,8 @@ def generate_content(client, messages, verbose):
 
     if not function_responses:
         raise Exception("no function responses generated, exiting.")
-
+    
+    messages.append(types.Content(role="assistant", parts=response.parts))
 
 if __name__ == "__main__":
     main()
