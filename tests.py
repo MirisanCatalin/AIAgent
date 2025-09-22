@@ -1,5 +1,6 @@
 from functions.get_files_info import get_files_info
 from functions.get_file_content import get_file_content
+from functions.write_file import write_file
 
 def test_get_files_info():
     trying = get_files_info("calculator", ".")
@@ -17,6 +18,7 @@ def test_get_files_info():
     trying = get_files_info("calculator", "../")
     print("\nResult for '../' directory (should be error):")
     print(trying)
+
 
 def test_get_files_content():
     trying = get_file_content("calculator", "lorem.txt")
@@ -40,6 +42,19 @@ def test_get_files_content():
     print(trying)
 
 
+def test_write_file():
+    trying = write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum")
+    print("Result for writing to 'lorem.txt':")
+    print(trying)
+
+    trying = write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet")
+    print("\nResult for writing to 'pkg/morelorem.txt':")
+    print(trying)
+
+    trying = write_file("calculator", "/tmp/temp.txt", "this should not be allowed")
+    print("\nResult for writing to '/tmp/temp.txt' (should be error):")
+    print(trying)
+
 
 if __name__ == "__main__":
-    test_get_files_content()
+    test_write_file()
