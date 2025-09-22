@@ -38,3 +38,4 @@ schema_get_file_content = types.FunctionDeclaration(
         required=["file_path"],
     ),
 )
+
