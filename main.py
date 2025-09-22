@@ -9,10 +9,12 @@ MODEL = 'gemini-2.0-flash-001'
 def main():
     load_dotenv()
     
-    args = [arg for arg in sys.argv[1:]]
+    verbose = "--verbose" in sys.argv
+    args = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
 
     if not args:
         print("AI Code Assistant")
+        print('\nUsage: python main.py <your prompt here> [--verbose]\n')
         print("Example usage: python main.py 'Write a Python function that reverses a string'")
         sys.exit(1)
 
@@ -21,6 +23,7 @@ def main():
 
     user_prompt = " ".join(args)
 
+     
     messages = [
         types.Content(role="user", parts=[types.Part(text=user_prompt)]),
     ]
@@ -30,11 +33,16 @@ def main():
         contents=messages,
     )
 
-    prompt_tokens = response.usage_metadata.prompt_token_count
-    response_tokens = response.usage_metadata.candidates_token_count
+    if verbose:
+        print(f"User prompt: {user_prompt}")
 
-    print(f"Prompt tokens: {prompt_tokens}")
-    print(f"Response tokens: {response_tokens}")
+        prompt_tokens = response.usage_metadata.prompt_token_count
+        response_tokens = response.usage_metadata.candidates_token_count
+
+        print(f"Prompt tokens: {prompt_tokens}")
+        print(f"Response tokens: {response_tokens}")
+
+
 
 if __name__ == "__main__":
     main()
