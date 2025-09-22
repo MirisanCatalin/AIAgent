@@ -2,6 +2,7 @@ import os
 import sys
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 MODEL = 'gemini-2.0-flash-001'
 
@@ -20,8 +21,13 @@ def main():
 
     user_prompt = " ".join(args)
 
+    messages = [
+        types.Content(role="user", parts=[types.Part(text=user_prompt)]),
+    ]
+
     response = client.models.generate_content(
-        model=MODEL, contents=user_prompt
+        model=MODEL,
+        contents=messages,
     )
 
     prompt_tokens = response.usage_metadata.prompt_token_count
