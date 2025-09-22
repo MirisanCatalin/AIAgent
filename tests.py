@@ -1,4 +1,5 @@
 from functions.get_files_info import get_files_info
+from functions.get_file_content import get_file_content
 
 def test_get_files_info():
     trying = get_files_info("calculator", ".")
@@ -17,5 +18,28 @@ def test_get_files_info():
     print("\nResult for '../' directory (should be error):")
     print(trying)
 
+def test_get_files_content():
+    trying = get_file_content("calculator", "lorem.txt")
+    print("Result for 'lorem.txt':")
+    print(trying)
+
+    trying = get_file_content("calculator", "main.py")
+    print("\nResult for 'main.py':")
+    print(trying)
+
+    trying = get_file_content("calculator", "pkg/calculator.py")
+    print("\nResult for 'pkg/calculator.py':")
+    print(trying)
+
+    trying = get_file_content("calculator", "/bin/cat")
+    print("\nResult for '/bin/cat' (should be error):")
+    print(trying)
+
+    trying = get_file_content("calculator", "pkg/does_not_exist.py") 
+    print("\nResult for non-existent file (should be error):")
+    print(trying)
+
+
+
 if __name__ == "__main__":
-    test_get_files_info()
+    test_get_files_content()
