@@ -98,6 +98,3 @@ This project represents a crucial step in understanding the architectural shift 
 
 ***
 
-## 📄 License
-
-This project is currently unlicensed. Please refer to the GitHub repository's settings for any future licensing information.
